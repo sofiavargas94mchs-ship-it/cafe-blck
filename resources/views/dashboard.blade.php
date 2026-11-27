@@ -16,6 +16,12 @@
         · Rol: <strong>{{ auth()->user()->role->nombre }}</strong>
     </p>
 
+    blade
+    <p class="text-secondary mb-4">
+        <strong>Correo:</strong> {{ auth()->user()->email }}<br>
+        <strong>ultimo acceso</strong> {{ auth()->user()->ultimo_acceso?->format('d/m/Y H:i') }}
+    </p>
+
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>

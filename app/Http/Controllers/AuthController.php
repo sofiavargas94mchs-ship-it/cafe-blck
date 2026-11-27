@@ -52,7 +52,7 @@ class AuthController extends Controller
         // Mensaje GENÉRICO: no revela si el correo existe o si la clave falló.
         // Así un atacante no puede averiguar qué correos están registrados.
         return back()
-            ->withErrors(['email' => 'Credenciales incorrectas o usuario inactivo.'])
+            ->withErrors(['email' => 'Datos o credenciales incorrectas.'])
             ->onlyInput('email'); // Conserva el correo escrito, nunca la clave
     }
 
