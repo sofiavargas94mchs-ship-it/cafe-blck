@@ -3,14 +3,14 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role_id',
+        'activo',
     ];
 
     /**
@@ -43,7 +45,21 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'ultimo_acceso'     => 'datetime',
+            'activo'            => 'boolean',
+            'password'          => 'hashed', // Laravel cifra la clave solo al asignarla
         ];
+    }
+
+    // Un usuario pertenece a un rol
+    public function role(): BelongsTo
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    // Atajo para preguntar "¿es administrador?" más adelante
+    public function esAdministrador(): bool
+    {
+        return $this->role?->nombre === 'administrador';
     }
 }

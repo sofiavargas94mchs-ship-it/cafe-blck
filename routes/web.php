@@ -1,8 +1,35 @@
 <?php
 
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-// Cuando alguien entra a "/", Laravel llama a HomeController@index
-// El nombre ('inicio') permite generar enlaces sin escribir la URL a mano
-Route::get('/', [HomeController::class, 'index'])->name('inicio');
+// Página principal: redirige al login
+Route::redirect('/', '/login')->name('inicio');
+
+// Rutas para usuarios que no han iniciado sesión
+Route::middleware('guest')->group(function () {
+
+    // Mostrar formulario de login
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    // Procesar inicio de sesión
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('login.store');
+
+});
+
+// Rutas protegidas para usuarios autenticados
+Route::middleware('auth')->group(function () {
+
+    // Panel administrativo
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    // Cerrar sesión
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+});
